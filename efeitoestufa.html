@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação: Efeito Estufa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0f7fa;
+            color: #004d40;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .slide {
+            display: none;
+            padding: 50px;
+            height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        h1, h2 {
+            margin-bottom: 20px;
+        }
+
+        p, ul {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #004d40;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #00796b;
+        }
+
+        /* Gráfico simples em barras */
+        .bar-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin-top: 30px;
+            height: 200px;
+        }
+
+        .bar {
+            width: 50px;
+            background-color: #00796b;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            font-weight: bold;
+            border-radius: 5px 5px 0 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1 -->
+    <section class="slide active">
+        <h1>Efeito Estufa</h1>
+        <p>Uma apresentação sobre o aquecimento global e os gases que contribuem para ele.</p>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+        <h2>O que é o efeito estufa?</h2>
+        <p>O efeito estufa é um fenômeno natural que mantém a Terra aquecida. Sem ele, nosso planeta seria muito frio para a vida.</p>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+        <h2>Gases do efeito estufa</h2>
+        <ul>
+            <li>CO₂ – Dióxido de Carbono</li>
+            <li>CH₄ – Metano</li>
+            <li>N₂O – Óxido Nitroso</li>
+            <li>Gases Fluorados</li>
+        </ul>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+        <h2>Concentração de gases (exemplo)</h2>
+        <div class="bar-chart">
+            <div class="bar" style="height:70px;">CO₂</div>
+            <div class="bar" style="height:50px;">CH₄</div>
+            <div class="bar" style="height:30px;">N₂O</div>
+            <div class="bar" style="height:20px;">Fluorados</div>
+        </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+        <h2>Como reduzir o efeito estufa?</h2>
+        <ul>
+            <li>Reduzir emissão de gases</li>
+            <li>Usar energia renovável</li>
+            <li>Preservar florestas</li>
+            <li>Economizar energia e água</li>
+        </ul>
+    </section>
+
+    <!-- Botões de navegação -->
+    <button id="prev">Anterior</button>
+    <button id="next">Próximo</button>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let current = 0;
+
+        document.getElementById('next').addEventListener('click', () => {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+        });
+
+        document.getElementById('prev').addEventListener('click', () => {
+            slides[current].classList.remove('active');
+            current = (current - 1 + slides.length) % slides.length;
+            slides[current].classList.add('active');
+        });
+    </script>
+
+</body>
+</html>
